@@ -5,17 +5,19 @@ import { holdAt } from '../../wall';
 import { body, limbs, limbTags } from '../lib/support';
 import { isHand } from '../lib/reach';
 
-const props = defineProps<{ route: Route; contacts: Contacts; selected: Limb; attempted?: string }>();
+const props = defineProps<{ route: Route; contacts: Contacts; selected: Limb; attempted?: string; airborne?: Limb | null }>();
 const center = computed(() => body(props.route, props.contacts));
-const joints = computed(() => limbs.map(limb => {
-  const { x, y } = center.value;
-  const side = limb.startsWith('l') ? -1 : 1;
-  const hand = isHand(limb);
-  const joint = { x: x + side * (hand ? 14 : 9), y: y + (hand ? -20 : 20) };
-  const end = holdAt(props.route, props.contacts[limb]);
-  const bend: Point = { x: (joint.x + end.x) / 2 + side * 15, y: (joint.y + end.y) / 2 + (hand ? 9 : -9) };
-  return { limb, joint, bend, end, path: 'M' + joint.x + ' ' + joint.y + ' L' + bend.x + ' ' + bend.y + ' ' + end.x + ' ' + end.y };
-}));
+const joints = computed(() => limbs
+  .filter(limb => limb !== props.airborne)
+  .map(limb => {
+    const { x, y } = center.value;
+    const side = limb.startsWith('l') ? -1 : 1;
+    const hand = isHand(limb);
+    const joint = { x: x + side * (hand ? 14 : 9), y: y + (hand ? -20 : 20) };
+    const end = holdAt(props.route, props.contacts[limb]);
+    const bend: Point = { x: (joint.x + end.x) / 2 + side * 15, y: (joint.y + end.y) / 2 + (hand ? 9 : -9) };
+    return { limb, joint, bend, end, path: 'M' + joint.x + ' ' + joint.y + ' L' + bend.x + ' ' + bend.y + ' ' + end.x + ' ' + end.y };
+  }));
 const mark = computed(() => props.attempted ? holdAt(props.route, props.attempted) : null);
 </script>
 

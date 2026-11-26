@@ -2,7 +2,7 @@
 import type { Contacts, Limb } from '../../../shared/types';
 import { limbNames, limbs, limbTags } from '../lib/support';
 
-defineProps<{ selected: Limb; contacts: Contacts; locked: boolean }>();
+defineProps<{ selected: Limb; contacts: Partial<Contacts>; locked: boolean }>();
 defineEmits<{ choose: [limb: Limb] }>();
 </script>
 
@@ -11,9 +11,9 @@ defineEmits<{ choose: [limb: Limb] }>();
     <h2>肢体落点</h2>
     <div class="limb-grid">
       <button v-for="limb in limbs" :key="limb" class="limb-button"
-        :class="{selected: selected === limb}" :disabled="locked" :aria-pressed="selected === limb"
+        :class="{selected: selected === limb, airborne: !(limb in contacts)}" :disabled="locked" :aria-pressed="selected === limb"
         :aria-label="limbNames[limb]" @click="$emit('choose',limb)">
-        <small>{{ limbTags[limb] }}</small><b>{{ limbNames[limb] }}</b><span>{{ contacts[limb] }}</span>
+        <small>{{ limbTags[limb] }}</small><b>{{ limbNames[limb] }}</b><span>{{ contacts[limb] ?? '悬空' }}</span>
       </button>
     </div>
   </section>

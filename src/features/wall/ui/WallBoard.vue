@@ -2,8 +2,9 @@
 import { Flag, RotateCcw } from 'lucide-vue-next';
 import type { Route } from '../../../shared/types';
 import HoldMarker from './HoldMarker.vue';
+import TrackRails from './TrackRails.vue';
 
-defineProps<{ route: Route; states: Record<string, string>; locked: boolean; caption: string }>();
+defineProps<{ route: Route; base: Route; states: Record<string, string>; locked: boolean; caption: string }>();
 defineEmits<{ choose: [id: string]; reset: [] }>();
 </script>
 
@@ -28,8 +29,10 @@ defineEmits<{ choose: [id: string]; reset: [] }>();
       <rect width="720" height="555" opacity=".13" filter="url(#wall-grain)" pointer-events="none"/>
       <path d="M69 530H656" stroke="#b5c5ad" stroke-width="1" stroke-dasharray="5 6" opacity=".55"/>
       <text x="73" y="518" class="wall-axis">起攀线</text>
+      <TrackRails :base="base" :actual="route" />
       <slot />
-      <HoldMarker v-for="hold in route.holds" :key="hold.id" :hold="hold" :state="states[hold.id] ?? 'idle'"
+      <HoldMarker v-for="hold in route.holds" :key="hold.id" :hold="hold"
+        :moving="Boolean(base.riding[hold.id])" :state="states[hold.id] ?? 'idle'"
         :finish="hold.id === route.finish" :locked="locked" @choose="$emit('choose', $event)" />
       <slot name="climber" />
     </svg>

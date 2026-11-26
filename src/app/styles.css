@@ -96,6 +96,7 @@ h2 { font-weight: 700; font-size: 15px; }
 .limb-button small { color: var(--muted); font-family: 'Barlow Condensed',sans-serif; }
 .limb-button b, .limb-button span { font-size: 12px; }
 .limb-button.selected { border-color: var(--yellow); color: var(--yellow); background: #3d4630; }
+.limb-button.airborne span { color: #9fd8ff; }
 .limb-button:not(:disabled):hover { background: #354a3b; }
 .action-data { margin: 8px 0 12px; font-size: 13px; }
 .action-data > div { display: flex; gap: 7px; padding: 5px 0; }
@@ -143,3 +144,52 @@ h2 { font-weight: 700; font-size: 15px; }
   .wall-bottom { padding: 7px 11px; }
   .console-head { padding: 10px 15px; }
 }
+
+/* ---- 移动岩板 / 挑战时钟 / 出发窗口 ---- */
+.track-rail { stroke: #8fb7a3; stroke-width: 1.5; stroke-dasharray: 7 6; opacity: .75; }
+.track-end { fill: #8fb7a3; opacity: .8; }
+.track-sweep { fill: none; stroke: #cfe3b7; stroke-width: 1; stroke-dasharray: 3 5; opacity: .55; }
+.track-tag { fill: #a9c6b2; font-size: 10px; font-weight: 700; letter-spacing: .5px; }
+.hold.moving .moving-ring { fill: none; stroke: #9fd8ff; stroke-width: 1.6; stroke-dasharray: 4 4; }
+.moving-label { fill: #9fd8ff; font-size: 10px; font-weight: 700; text-anchor: middle; pointer-events: none; }
+
+.clock-row { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.clock-row span { display: flex; align-items: center; gap: 6px; }
+.clock-row b { margin-left: auto; font: 700 22px/1 'Barlow Condensed', sans-serif; color: #bfe0a6; }
+.mini-button { display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px; border-radius: 5px; border: 1px solid #617665; background: #304a3d; font-size: 12px; }
+.mini-button:hover:not(:disabled) { background: #456150; }
+.mini-button:disabled { opacity: .4; }
+.clock-hint { color: var(--muted); font-size: 11px; margin: 6px 0 4px; }
+.wait-limit { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 8px 0 4px; font-size: 13px; color: var(--muted); }
+.wait-limit span { display: flex; align-items: center; gap: 6px; }
+.wait-limit input { width: 74px; padding: 5px 7px; border-radius: 5px; border: 1px solid #4c6053; background: #182b25; color: #eef5e6; font-weight: 700; }
+.wait-limit input:disabled { opacity: .5; }
+
+.window-block { border: 1px solid #40584b; border-radius: 6px; padding: 9px 10px; margin: 4px 0 10px; background: #1a2e27; }
+.window-head { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+.window-head h3 { margin: 0; font-size: 12.5px; font-weight: 700; }
+.window-head h3 small, .review-windows h3 small { color: var(--muted); font-weight: 400; }
+.window-count { color: var(--yellow); font-size: 12px; font-weight: 700; white-space: nowrap; }
+.window-list { list-style: none; margin: 7px 0 0; padding: 0; display: grid; gap: 5px; }
+.window-list li { display: flex; align-items: center; gap: 8px; padding: 5px 8px; border-radius: 5px; background: #243a30; border: 1px solid #385144; font-size: 12px; }
+.window-list li b { font: 700 15px/1 'Barlow Condensed', sans-serif; }
+.window-list li span { color: var(--muted); }
+.window-list li em { margin-left: auto; font-style: normal; font-size: 11px; font-weight: 700; color: var(--yellow); }
+.window-list li.current { border-color: var(--yellow); box-shadow: inset 2px 0 var(--yellow); }
+.window-list li.missed em { color: #8fa294; }
+.window-list li.used { border-color: #9fd8ff; }
+.window-list li.used em { color: #9fd8ff; }
+.window-list.compact li { padding: 4px 7px; }
+.next-window { color: #cfe0bd; font-size: 12px; margin: 7px 0 0; }
+
+.review-phase { display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: #cfe0bd; margin: 8px 0 2px; }
+.review-phase.wait { color: #ffb6a6; }
+.frame-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin: 9px 0 4px; }
+.frame-tabs button { display: grid; gap: 2px; padding: 6px 4px; border-radius: 5px; border: 1px solid #4c6053; background: #253a31; font-size: 12px; font-weight: 700; }
+.frame-tabs button small { color: var(--muted); font-weight: 400; }
+.frame-tabs button.selected { border-color: var(--yellow); color: var(--yellow); background: #3d4630; }
+.action-data .dimmed { opacity: .45; }
+.review-windows { border-top: 1px solid var(--line); padding-top: 9px; margin-top: 4px; }
+.review-windows h3 { margin: 0 0 6px; font-size: 12.5px; }
+.review-note { color: var(--muted); font-size: 11px; margin: 7px 0 0; }
+
